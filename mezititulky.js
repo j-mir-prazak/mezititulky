@@ -1,4 +1,5 @@
-var fs = require('fs')
+#!/usr/bin/node
+var fs = require('fs');
 
 var items = new Array()
 // var read = fs.readFile('./zazijvedu.txt', 'utf8', function(err, contents) {
@@ -21,8 +22,13 @@ var items = new Array()
 //       console.log(items)
 //   })
 
-var items_list = fs.readFileSync('./anipromitacka.pod.txt', 'utf8')
+var load = process.argv[2];
+var output_folder = process.argv[3];
+
+var items_list = fs.readFileSync(load, 'utf8')
+
 var subtitles = fs.readFileSync('./mezititulky.anipromitacka.ass', 'utf8')
+
 var lines = items_list.split('\n');
 // console.log(lines.length)
 var ind = 0
@@ -45,11 +51,11 @@ for ( var i = 0; i < items.length; i++ ) {
   var subs = subtitles
   subs = subs.replace("::DIR::",items[i][1])
   subs = subs.replace("::TITLE::",items[i][0])
-  subs = subs.replace("::TIME::",items[i][4])
+  subs = subs.replace("::TIME::",items[i][3])
   subs = subs.replace("::COUNTRY::",items[i][2])
-  subs = subs.replace("::YEAR::",items[i][3])
+  subs = subs.replace("::YEAR::",items[i][2])
   console.log(subs)
-  fs.writeFileSync("./anipromitacka-pod/"+(i+1)+".ass", subs)
+  fs.writeFileSync(output_folder+(i+1)+".ass", subs)
 
 }
 
